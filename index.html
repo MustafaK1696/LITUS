@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>LITUS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <nav>
+    <div class="logo" data-nav="home">LITUS</div>
+    <ul>
+      <li><a data-nav="home">Ana Sayfa</a></li>
+
+      <li class="dropdown">
+        <a>Kategoriler ▾</a>
+        <div class="dropdown-menu">
+          <a class="cat-link" data-cat="Kadın">Kadın ›</a>
+          <a class="cat-link" data-cat="Erkek">Erkek ›</a>
+          <a class="cat-link" data-cat="Home">Home ›</a>
+          <a class="cat-link" data-cat="Aksesuar">Aksesuar ›</a>
+        </div>
+      </li>
+
+      <li><a data-nav="about">Hakkımızda</a></li>
+
+      <!-- AUTH: görünümde minimum değişiklik için aynı butonlar korunur,
+           JS giriş yapınca bunları "Hesabım / Çıkış" olarak günceller -->
+      <li><a id="navLogin" data-nav="auth" data-auth-mode="login">Giriş Yap</a></li>
+      <li><a id="navRegister" class="btn" data-nav="auth" data-auth-mode="register">Kayıt Ol</a></li>
+    </ul>
+  </nav>
+
+  <!-- HOME -->
+  <div id="home" class="section active">
+    <div class="hero">
+      <h1>LITUS</h1>
+      <p>ULTRA PREMIUM FASHION</p>
+    </div>
+
+    <h2 class="section-title">Kategoriler</h2>
+    <div class="categories">
+      <div class="cat" data-cat="Kadın">Kadın</div>
+      <div class="cat" data-cat="Erkek">Erkek</div>
+      <div class="cat" data-cat="Home">Home</div>
+      <div class="cat" data-cat="Aksesuar">Aksesuar</div>
+    </div>
+
+    <div class="featured">
+      <h2 class="featured-title">Öne Çıkan Koleksiyon</h2>
+      <div class="filters">
+        <select><option>Tüm Kategoriler</option></select>
+        <select><option>Fiyat Aralığı</option></select>
+        <select><option>Tüm Bedenler</option></select>
+        <select><option>Tüm Renkler</option></select>
+        <select><option>Yeniden Eskiye</option></select>
+      </div>
+      <p class="muted-center">Henüz ürün eklenmemiş.</p>
+    </div>
+
+    <div class="story">
+      <h2>LITUS Hikayesi</h2>
+      <p>
+        LITUS, denizin ve kıyı yaşamının zarafetini günlük yaşamınıza taşıma amacıyla doğdu.
+        Her parça, sahil estetiğini zamansız dokunuşlarla birleştirir.
+      </p>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="about" class="section about">
+    <h2>Hakkımızda</h2>
+
+    <p><strong>Hikayemiz</strong><br />
+      LITUS, denizin ve kıyı yaşamının zarafetini günlük yaşamınıza taşıma amacıyla doğdu.
+      Her parça, deniz esintisini, yumuşak kumaşlarda ve özenle seçilmiş detaylarda yansıtır.
+    </p>
+
+    <p>
+      Amacımız sadece kıyafet satmak değil; her tasarımımızla bir hikâye anlatarak,
+      giyen kişiye kendine ait bir sahil anısı hediye etmektir.
+    </p>
+
+    <p><strong>Vizyonumuz</strong><br />
+      Moda dünyasında denizin zarafetini ve kıyı yaşamının özgürlüğünü yansıtan,
+      sürdürülebilir ve kaliteli ürünler sunan öncü bir marka olmak.
+    </p>
+
+    <p><strong>Misyonumuz</strong><br />
+      Müşterilerimize en yüksek kalitede, özenle tasarlanmış ürünler sunarak,
+      her giyim deneyimini özel bir anıya dönüştürmek ve denizin huzurunu
+      günlük yaşamlarına taşımak.
+    </p>
+
+    <p><strong>Değerlerimiz</strong><br />
+      LITUS olarak, her ürünümüzde kalite, zarafet ve sürdürülebilirlik
+      değerlerini ön planda tutuyoruz.
+      Müşterilerimize sadece kıyafet değil, bir yaşam tarzı sunuyoruz.
+      <br /><br />
+      Denizin huzurunu ve kıyı yaşamının özgürlüğünü her tasarımımızda yansıtarak,
+      giyen herkesin kendini özel hissetmesini sağlıyoruz.
+    </p>
+  </div>
+
+  <!-- AUTH -->
+  <div id="auth" class="section">
+    <div class="form-box">
+      <div class="auth-head">
+        <h2 id="authTitle">Giriş Yap</h2>
+        <p id="authSubtitle" class="muted-center" style="margin-top:6px;"></p>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Giriş / Kayıt">
+        <button type="button" class="tab active" id="tabLogin">Giriş</button>
+        <button type="button" class="tab" id="tabRegister">Kayıt</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm" class="auth-form">
+        <input id="loginEmail" type="email" placeholder="E-posta" autocomplete="email" required />
+        <input id="loginPassword" type="password" placeholder="Şifre" autocomplete="current-password" required />
+        <button id="btnLogin" type="submit">GİRİŞ YAP</button>
+
+        <button id="btnReset" type="button" class="btn-ghost">Şifremi Unuttum</button>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="registerForm" class="auth-form hidden">
+        <input id="regUsername" placeholder="Kullanıcı Adı" autocomplete="nickname" />
+        <input id="regEmail" type="email" placeholder="E-posta" autocomplete="email" required />
+        <input id="regPassword" type="password" placeholder="Şifre" autocomplete="new-password" required />
+        <input id="regPassword2" type="password" placeholder="Şifre Tekrar" autocomplete="new-password" required />
+        <button id="btnRegister" type="submit">KAYIT OL</button>
+      </form>
+
+      <div id="authMsg" class="auth-msg" aria-live="polite"></div>
+
+      <div id="userBox" class="user-box hidden">
+        <div class="user-row">
+          <div>
+            <div class="user-label">Giriş yapıldı</div>
+            <div id="userEmail" class="user-email"></div>
+          </div>
+          <button id="btnLogout" type="button">ÇIKIŞ YAP</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>LITUS</h4>
+        <p>Ultra premium fashion brand.</p>
+      </div>
+      <div>
+        <h4>Kategoriler</h4>
+        <ul>
+          <li>Kadın</li><li>Erkek</li><li>Home</li><li>Aksesuar</li>
+        </ul>
+      </div>
+      <div>
+        <h4>İletişim</h4>
+        <p>info@litus.com<br />+90 555 123 45 67</p>
+      </div>
+    </div>
+    <div class="copy">© 2025 LITUS. Tüm hakları saklıdır.</div>
+  </footer>
+
+  <!-- Firebase + App -->
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

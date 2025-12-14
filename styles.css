@@ -1,0 +1,222 @@
+:root{
+  --gold:#d4af37;
+  --dark:#2965b3;
+  --cream:#ebe39f;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+
+body{background:var(--cream)}
+
+/* NAV */
+nav{
+  background:var(--dark);
+  color:#fff;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  color:var(--gold);
+  font-weight:bold;
+  cursor:pointer;
+}
+
+nav ul{list-style:none;display:flex;gap:25px;align-items:center}
+nav a{color:white;text-decoration:none;font-size:14px;cursor:pointer}
+nav a:hover{color:var(--gold)}
+.btn{background:var(--gold);color:#000;padding:6px 14px;border-radius:4px}
+
+/* DROPDOWN */
+.dropdown{position:relative}
+.dropdown-menu{
+  display:none;
+  position:absolute;
+  top:25px;
+  background:var(--dark);
+  width:200px;
+  border-radius:6px;
+  overflow:hidden;
+}
+.dropdown:hover .dropdown-menu{display:block}
+.dropdown-menu a{
+  display:flex;
+  justify-content:space-between;
+  padding:10px;
+}
+.dropdown-menu a:hover{background:rgba(255,255,255,.06)}
+
+/* SECTIONS */
+.section{display:none;padding:80px 20px}
+.active{display:block}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:100px 20px;
+  background:radial-gradient(circle,#1c2f4a,#0b1422);
+  color:white;
+}
+.hero h1{color:var(--gold);font-size:64px;letter-spacing:6px}
+
+/* TITLES */
+.section-title{ text-align:center; margin:40px 0; }
+
+/* CATEGORIES */
+.categories{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:20px;
+  max-width:900px;
+  margin:auto;
+}
+.cat{
+  height:120px;
+  background:var(--dark);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--gold);
+  cursor:pointer;
+  transition:transform .15s ease;
+}
+.cat:hover{ transform:scale(1.02); }
+
+/* FEATURED */
+.featured{
+  background:white;
+  padding:80px 40px;
+}
+.featured-title{ text-align:center;color:var(--gold); }
+.filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:center;
+  margin:30px 0;
+}
+.filters select{
+  padding:8px 12px;
+  border:1px solid var(--gold);
+  background:white;
+}
+
+/* STORY & ABOUT */
+.story, .about{
+  background:var(--cream);
+  padding:80px 20px;
+  text-align:center;
+}
+.story h2, .about h2{
+  color:var(--gold);
+  margin-bottom:20px;
+}
+.story p, .about p{
+  max-width:800px;
+  margin:15px auto;
+  line-height:1.7;
+}
+
+/* FOOTER */
+footer{
+  background:var(--dark);
+  color:white;
+  padding:50px 40px;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:30px;
+}
+footer h4{color:var(--gold);margin-bottom:15px}
+footer ul{list-style:none}
+footer li{margin-bottom:8px;font-size:14px}
+.copy{text-align:center;margin-top:30px;font-size:13px;opacity:.7}
+
+/* AUTH */
+.form-box{
+  background:white;
+  max-width:420px;
+  margin:auto;
+  padding:40px;
+  border-radius:10px;
+  box-shadow:0 6px 30px rgba(0,0,0,.08);
+}
+input{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border:1px solid #e0c36a;
+  border-radius:6px;
+}
+button{
+  width:100%;
+  padding:12px;
+  background:var(--gold);
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:700;
+}
+button:disabled{opacity:.6; cursor:not-allowed;}
+.muted-center{ text-align:center; opacity:.65; }
+
+/* Tabs */
+.auth-tabs{
+  display:flex;
+  gap:8px;
+  margin:18px 0 10px;
+}
+.tab{
+  width:50%;
+  padding:10px 12px;
+  background:#f6f0d3;
+  border:1px solid #e0c36a;
+  border-radius:8px;
+  font-weight:700;
+}
+.tab.active{
+  background:var(--gold);
+  border-color:var(--gold);
+}
+
+/* Minor helpers */
+.hidden{display:none !important;}
+.auth-msg{
+  margin-top:12px;
+  font-size:13px;
+  line-height:1.5;
+  min-height:20px;
+}
+.auth-msg.ok{ color:#147a2c; }
+.auth-msg.err{ color:#b00020; }
+
+.btn-ghost{
+  margin-top:10px;
+  background:transparent;
+  border:1px solid #e0c36a;
+  color:#333;
+}
+.btn-ghost:hover{ background:#faf6e6; }
+
+.user-box{
+  margin-top:16px;
+  padding-top:16px;
+  border-top:1px dashed rgba(0,0,0,.15);
+}
+.user-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.user-label{ font-size:12px; opacity:.7; }
+.user-email{ font-weight:700; }
+
+@media (max-width: 700px){
+  nav{ padding:12px 16px; }
+  nav ul{ gap:14px; }
+}
