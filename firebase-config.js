@@ -3,12 +3,12 @@ import { getAuth } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-aut
 import { getFirestore } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
 
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyDnTIoGhn-8ul4ZRFCTrX4skKxttoUAx4w",
+  authDomain: "litus-2aa3c.firebaseapp.com",
+  projectId: "litus-2aa3c",
+  storageBucket: "litus-2aa3c.firebasestorage.app",
+  messagingSenderId: "748174872096",
+  appId: "1:748174872096:web:8aa1edd25c1003e62f3645"
 };
 
 export const firebaseApp = initializeApp(firebaseConfig);
